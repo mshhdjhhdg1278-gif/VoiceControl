@@ -15,6 +15,14 @@ jobs:
         run: |
           unzip -o "*.zip"
           echo "android.useAndroidX=true" > VoiceControlAssistant/gradle.properties
+          python3 -c '
+          p1 = "VoiceControlAssistant/app/src/main/java/com/voicecontrol/assistant/CommandProcessor.kt"
+          s1 = open(p1).read().replace(r"\b", r"\\b").replace(r"\s+", r"\\s+")
+          open(p1, "w").write(s1)
+          p2 = "VoiceControlAssistant/app/src/main/java/com/voicecontrol/assistant/VoiceCommandService.kt"
+          s2 = open(p2).read().replace("\"$spoken\"", "$spoken")
+          open(p2, "w").write(s2)
+          '
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
